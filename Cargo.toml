@@ -5,7 +5,6 @@ edition = "2024"
 license = "GPL-3.0-or-later"
 description = "Easily manage VMs on Linux"
 readme = "README.md"
-homepage = "https://github.com/pythops/kudu"
 repository = "https://github.com/pythops/kudu"
 
 [dependencies]

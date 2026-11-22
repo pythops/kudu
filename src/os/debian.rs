@@ -22,7 +22,7 @@ impl DebianRelease {
         let version = self.get_version_number();
 
         format!(
-            "http://cloud.debian.org/images/cloud/{name}/latest/debian-{version}-generic-{arch}.qcow2",
+            "http://cloud.debian.org/images/cloud/{name}/daily/latest/debian-{version}-generic-{arch}-daily.qcow2",
         )
     }
 
