@@ -138,7 +138,7 @@ fn main() -> Result<()> {
                             }
                         }
                         DownloadEvent::Error(error) => {
-                            vm.events.push(format!("{} - Error - {}%", date, error));
+                            vm.events.push(format!("{} - Error - {}", date, error));
                         }
                     }
                 }

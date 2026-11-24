@@ -1,3 +1,5 @@
+use anyhow::Result;
+use regex::Regex;
 use serde::{Deserialize, Serialize};
 
 use crate::Arch::{self};
@@ -11,29 +13,37 @@ pub enum FreebsdRelease {
 }
 
 impl FreebsdRelease {
-    pub fn get_url(&self, arch: Arch) -> String {
-        let version = match self {
-            FreebsdRelease::V14 => "14.5-STABLE",
-            FreebsdRelease::V15 => "15.1-STABLE",
-            FreebsdRelease::V16 => "16.0-CURRENT",
-        };
+    fn get_url_version(&self) -> Result<String> {
+        let url = "https://download.freebsd.org/ftp/snapshots/VM-IMAGES/";
+        let re = Regex::new(&format!(
+            r#"^.*href="(?<version>{}\.\d-(?:STABLE|CURRENT)).*$"#,
+            self.get_version_number()
+        ))?;
+
+        let response = reqwest::blocking::get(url)?.text()?;
+
+        for line in response.lines() {
+            if let Some(c) = re.captures(line) {
+                return Ok(c["version"].to_string());
+            }
+        }
+
+        Err(anyhow::anyhow!("Can not fetch the version"))
+    }
+
+    pub fn get_url(&self, arch: Arch) -> Result<String> {
+        let version = self.get_url_version()?;
 
         match arch {
-            Arch::X86_64 => {
-                format!(
-                    "https://download.freebsd.org/ftp/snapshots/VM-IMAGES/{version}/amd64/Latest/FreeBSD-{version}-amd64-BASIC-CLOUDINIT-zfs.qcow2.xz"
-                )
-            }
-            Arch::Aarch64 => {
-                format!(
-                    "https://download.freebsd.org/ftp/snapshots/VM-IMAGES/{version}/aarch64/Latest/FreeBSD-{version}-arm64-aarch64-BASIC-CLOUDINIT-zfs.qcow2.xz"
-                )
-            }
-            Arch::Riscv64 => {
-                format!(
-                    "https://download.freebsd.org/ftp/snapshots/VM-IMAGES/{version}/riscv64/Latest/FreeBSD-{version}-riscv-riscv64-zfs.qcow2.xz"
-                )
-            }
+            Arch::X86_64 => Ok(format!(
+                "https://download.freebsd.org/ftp/snapshots/VM-IMAGES/{version}/amd64/Latest/FreeBSD-{version}-amd64-BASIC-CLOUDINIT-zfs.qcow2.xz"
+            )),
+            Arch::Aarch64 => Ok(format!(
+                "https://download.freebsd.org/ftp/snapshots/VM-IMAGES/{version}/aarch64/Latest/FreeBSD-{version}-arm64-aarch64-BASIC-CLOUDINIT-zfs.qcow2.xz"
+            )),
+            Arch::Riscv64 => Ok(format!(
+                "https://download.freebsd.org/ftp/snapshots/VM-IMAGES/{version}/riscv64/Latest/FreeBSD-{version}-riscv-riscv64-zfs.qcow2.xz"
+            )),
         }
     }
 

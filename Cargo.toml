@@ -21,6 +21,7 @@ uuid = { version = "1", default-features = false, features = ["v4", "serde"] }
 libc = "0.2"
 reqwest = { version = "0.13.5", default-features = false, features = [
     "blocking",
+    "rustls",
 ] }
 qapi = { version = "0.15", features = ["qmp"] }
 which = "8"

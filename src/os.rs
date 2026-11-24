@@ -86,7 +86,7 @@ impl Os {
         let url = match self {
             Os::Debian(release) => release.get_url(arch),
             Os::Ubuntu(release) => release.get_url(arch),
-            Os::Freebsd(release) => release.get_url(arch),
+            Os::Freebsd(release) => release.get_url(arch)?,
             Os::ArchLinux => {
                 "https://geo.mirror.pkgbuild.com/images/latest/Arch-Linux-x86_64-cloudimg.qcow2"
                     .to_string()
