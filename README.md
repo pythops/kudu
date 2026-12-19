@@ -57,6 +57,16 @@ pacman -S kudu
 $ kudu
 ```
 
+You can run `kudu` with options:
+
+```
+Options:
+     -h, --help       Print help information
+     -v, --version    Print version information
+     --ascii          Ascii display
+
+```
+
 ## FAQ
 
 ##### Q: KVM shows Disabled or Unavailable.
