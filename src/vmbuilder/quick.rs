@@ -4,7 +4,7 @@ use std::{net::Ipv4Addr, path::PathBuf, sync::mpsc::Sender};
 use tui_input::{Input, backend::crossterm::EventHandler};
 
 use crate::{
-    Arch, BootOption,
+    ASCII, Arch, BootOption,
     access::{RemoteAccess, vnc::VNC},
     cloudinit::Cloudinit,
     event::Event,
@@ -411,7 +411,7 @@ impl Quick {
 
         frame.render_widget(
             Block::new()
-                .title(" New VM 󰏖  ")
+                .title(unsafe { if ASCII { " New VM " } else { " New VM 󰏖  " } })
                 .title_alignment(ratatui::layout::HorizontalAlignment::Center)
                 .borders(Borders::all())
                 .border_type(if cancel_popup {
@@ -724,7 +724,7 @@ impl Quick {
             Span::from("l,→").bold(),
             Span::from("  Right"),
             Span::from(" | "),
-            Span::from("⇄").bold(),
+            Span::from("Tab").bold(),
             Span::from(" Nav"),
             Span::from(" | "),
             Span::from("Esc").bold(),

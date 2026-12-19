@@ -14,7 +14,10 @@ use ratatui::{
     widgets::{Block, BorderType, Borders, Clear},
 };
 
-use crate::network::{Network, NetworkBackend, NetworkId};
+use crate::{
+    ASCII,
+    network::{Network, NetworkBackend, NetworkId},
+};
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub struct PortMapping {
@@ -220,7 +223,13 @@ impl MappingBuilder {
         frame.render_widget(
             Block::new()
                 .borders(Borders::all())
-                .title(" New Port Forwarding   ")
+                .title(unsafe {
+                    if ASCII {
+                        " New Port Forwarding  "
+                    } else {
+                        " New Port Forwarding   "
+                    }
+                })
                 .border_type(BorderType::Thick)
                 .title_alignment(ratatui::layout::HorizontalAlignment::Center)
                 .border_style(Style::default().yellow()),

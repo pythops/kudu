@@ -369,7 +369,7 @@ impl Advanced {
 
         frame.render_widget(
             Block::new()
-                .title(" New VM 󰏖  ")
+                .title(unsafe { if ASCII { " New VM " } else { " New VM 󰏖  " } })
                 .title_alignment(ratatui::layout::HorizontalAlignment::Center)
                 .borders(Borders::all())
                 .border_type(
@@ -493,7 +493,7 @@ impl Advanced {
                         Span::from("Enter").bold(),
                         Span::from(" Confirm"),
                         Span::from(" | "),
-                        Span::from("⇄").bold(),
+                        Span::from("Tab").bold(),
                         Span::from(" Nav"),
                     ])]
                 } else {
@@ -513,7 +513,7 @@ impl Advanced {
                         Span::from("Esc").bold(),
                         Span::from(" Cancel"),
                         Span::from(" | "),
-                        Span::from("⇄").bold(),
+                        Span::from("Tab").bold(),
                         Span::from(" Nav"),
                     ])]
                 }
@@ -539,7 +539,7 @@ impl Advanced {
                         Span::from("Enter").bold(),
                         Span::from(" Confirm"),
                         Span::from(" | "),
-                        Span::from("⇄").bold(),
+                        Span::from("Tab").bold(),
                         Span::from(" Nav"),
                     ])]
                 } else {
@@ -559,7 +559,7 @@ impl Advanced {
                         Span::from("Esc").bold(),
                         Span::from(" Cancel"),
                         Span::from(" | "),
-                        Span::from("⇄").bold(),
+                        Span::from("Tab").bold(),
                         Span::from(" Nav"),
                     ])]
                 }
@@ -585,7 +585,7 @@ impl Advanced {
                         Span::from("Enter").bold(),
                         Span::from(" Confirm"),
                         Span::from(" | "),
-                        Span::from("⇄").bold(),
+                        Span::from("Tab").bold(),
                         Span::from(" Nav"),
                     ])]
                 } else {
@@ -605,7 +605,7 @@ impl Advanced {
                         Span::from("Esc").bold(),
                         Span::from(" Cancel"),
                         Span::from(" | "),
-                        Span::from("⇄").bold(),
+                        Span::from("Tab").bold(),
                         Span::from(" Nav"),
                     ])]
                 }
@@ -621,7 +621,7 @@ impl Advanced {
                     Span::from("Enter").bold(),
                     Span::from(" Create"),
                     Span::from(" | "),
-                    Span::from("⇄").bold(),
+                    Span::from("Tab").bold(),
                     Span::from(" Nav"),
                 ])]
             }
@@ -646,7 +646,7 @@ impl Advanced {
                         Span::from("Enter").bold(),
                         Span::from(" Confirm"),
                         Span::from(" | "),
-                        Span::from("⇄").bold(),
+                        Span::from("Tab").bold(),
                         Span::from(" Nav"),
                     ])]
                 } else {
@@ -666,7 +666,7 @@ impl Advanced {
                         Span::from("Esc").bold(),
                         Span::from(" Cancel"),
                         Span::from(" | "),
-                        Span::from("⇄").bold(),
+                        Span::from("Tab").bold(),
                         Span::from(" Nav"),
                     ])]
                 }
@@ -688,7 +688,7 @@ impl Advanced {
                     Span::from("Esc").bold(),
                     Span::from(" Cancel"),
                     Span::from(" | "),
-                    Span::from("⇄").bold(),
+                    Span::from("Tab").bold(),
                     Span::from(" Nav"),
                 ])]
             }
