@@ -17,6 +17,7 @@ use ratatui::{
 };
 use tui_input::{Input, backend::crossterm::EventHandler};
 
+use crate::ASCII;
 use crate::{
     Arch,
     access::{RemoteAccess, vnc::VncBuilder},
@@ -380,37 +381,79 @@ impl EditVM {
         let sections = vec![
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Hardware   "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Hardware "
+                    } else {
+                        " Hardware   "
+                    }
+                }),
                 Line::from(""),
             ]),
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Storage 󱛟  "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Storage "
+                    } else {
+                        " Storage 󱛟  "
+                    }
+                }),
                 Line::from(""),
             ]),
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Filesystem   "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Filesystem "
+                    } else {
+                        " Filesystem   "
+                    }
+                }),
                 Line::from(""),
             ]),
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Network 󰛳  "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Network "
+                    } else {
+                        " Network 󰛳  "
+                    }
+                }),
                 Line::from(""),
             ]),
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Port Forwarding   "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Port Forwarding "
+                    } else {
+                        " Port Forwarding   "
+                    }
+                }),
                 Line::from(""),
             ]),
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Remote Access 󰢹  "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Remote Access "
+                    } else {
+                        " Remote Access 󰢹  "
+                    }
+                }),
                 Line::from(""),
             ]),
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Graphics 󰢮  "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Graphics "
+                    } else {
+                        " Graphics 󰢮  "
+                    }
+                }),
                 Line::from(""),
             ]),
         ];
@@ -446,7 +489,13 @@ impl EditVM {
         frame.render_widget(
             Block::default()
                 .borders(Borders::ALL)
-                .title(" Edit VM 󰏖  ")
+                .title(unsafe {
+                    if ASCII {
+                        " Edit VM  "
+                    } else {
+                        " Edit VM 󰏖  "
+                    }
+                })
                 .title_alignment(Alignment::Center)
                 .border_type(BorderType::Thick)
                 .border_type(if self.new_popup() {
@@ -626,7 +675,7 @@ impl EditVM {
                 if self.fs.new_fs_popup() {
                     self.fs.help()
                 } else {
-                    if block_width >= 113 {
+                    if block_width >= 115 {
                         vec![Line::from(vec![
                             Span::from("k,↑").bold(),
                             Span::from("  Up"),
@@ -649,7 +698,7 @@ impl EditVM {
                             Span::from("Enter").bold(),
                             Span::from(" Confirm"),
                             Span::from(" | "),
-                            Span::from("⇄").bold(),
+                            Span::from("Tab").bold(),
                             Span::from(" Nav"),
                         ])]
                     } else {
@@ -678,7 +727,7 @@ impl EditVM {
                                 Span::from("Enter").bold(),
                                 Span::from(" Confirm"),
                                 Span::from(" | "),
-                                Span::from("⇄").bold(),
+                                Span::from("Tab").bold(),
                                 Span::from(" Nav"),
                             ]),
                         ]
@@ -689,7 +738,7 @@ impl EditVM {
                 if self.storage.new_drive_popup() {
                     self.storage.help()
                 } else {
-                    if block_width >= 113 {
+                    if block_width >= 115 {
                         vec![Line::from(vec![
                             Span::from("k,↑").bold(),
                             Span::from("  Up"),
@@ -721,7 +770,7 @@ impl EditVM {
                             Span::from("Enter").bold(),
                             Span::from(" Confirm"),
                             Span::from(" | "),
-                            Span::from("⇄").bold(),
+                            Span::from("Tab").bold(),
                             Span::from(" Nav"),
                         ])]
                     } else {
@@ -758,7 +807,7 @@ impl EditVM {
                                 Span::from("Enter").bold(),
                                 Span::from(" Confirm"),
                                 Span::from(" | "),
-                                Span::from("⇄").bold(),
+                                Span::from("Tab").bold(),
                                 Span::from(" Nav"),
                             ]),
                         ]
@@ -786,11 +835,11 @@ impl EditVM {
                         Span::from("Enter").bold(),
                         Span::from(" Confirm"),
                         Span::from(" | "),
-                        Span::from("⇄").bold(),
+                        Span::from("Tab").bold(),
                         Span::from(" Nav"),
                     ])]
                 } else {
-                    if block_width >= 113 {
+                    if block_width >= 115 {
                         vec![Line::from(vec![
                             Span::from("k,↑").bold(),
                             Span::from("  Up"),
@@ -819,7 +868,7 @@ impl EditVM {
                             Span::from("Enter").bold(),
                             Span::from(" Confirm"),
                             Span::from(" | "),
-                            Span::from("⇄").bold(),
+                            Span::from("Tab").bold(),
                             Span::from(" Nav"),
                         ])]
                     } else {
@@ -853,7 +902,7 @@ impl EditVM {
                                 Span::from("Enter").bold(),
                                 Span::from(" Confirm"),
                                 Span::from(" | "),
-                                Span::from("⇄").bold(),
+                                Span::from("Tab").bold(),
                                 Span::from(" Nav"),
                             ]),
                         ]
@@ -880,7 +929,7 @@ impl EditVM {
                     Span::from("Enter").bold(),
                     Span::from(" Confirm"),
                     Span::from(" | "),
-                    Span::from("⇄").bold(),
+                    Span::from("Tab").bold(),
                     Span::from(" Nav"),
                 ])]
             }

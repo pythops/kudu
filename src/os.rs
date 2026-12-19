@@ -6,6 +6,7 @@ use debian::DebianRelease;
 use ubuntu::UbuntuRelease;
 
 use std::{
+    fmt::Display,
     fs,
     io::Read,
     path::{Path, PathBuf},
@@ -19,26 +20,54 @@ use reqwest::blocking::Client;
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    Arch,
+    ASCII, Arch,
     event::{DownloadEvent, Event},
     get_kudu_data_dir,
     vm::VmId,
 };
 
-#[derive(Debug, Clone, PartialEq, Copy, strum::Display, Deserialize, Serialize)]
+#[derive(Debug, Clone, PartialEq, Copy, Deserialize, Serialize)]
 #[non_exhaustive]
 pub enum Os {
-    #[strum(to_string = "Arch Linux (btw) 󰣇 ")]
     ArchLinux,
-
-    #[strum(to_string = "Debian  ")]
     Debian(DebianRelease),
-
-    #[strum(to_string = "Ubuntu  ")]
     Ubuntu(UbuntuRelease),
-
-    #[strum(to_string = "FreeBSD  ")]
     Freebsd(freebsd::FreebsdRelease),
+}
+
+impl Display for Os {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Os::ArchLinux => unsafe {
+                if ASCII {
+                    write!(f, "Arch Linux (btw)")
+                } else {
+                    write!(f, "Arch Linux (btw) 󰣇 ")
+                }
+            },
+            Os::Debian(_) => unsafe {
+                if ASCII {
+                    write!(f, "Debian")
+                } else {
+                    write!(f, "Debian  ")
+                }
+            },
+            Os::Ubuntu(_) => unsafe {
+                if ASCII {
+                    write!(f, "Ubuntu")
+                } else {
+                    write!(f, "Ubuntu  ")
+                }
+            },
+            Os::Freebsd(_) => unsafe {
+                if ASCII {
+                    write!(f, "FreeBSD")
+                } else {
+                    write!(f, "FreeBSD  ")
+                }
+            },
+        }
+    }
 }
 
 impl Default for Os {

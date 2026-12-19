@@ -26,11 +26,11 @@ use crate::confirmation::delete::DeleteConfirmation;
 use crate::firmware::uefi_package;
 use crate::network::bridge::Bridge;
 use crate::vmedit::EditVM;
+use crate::{ASCII, KUDU_BRIDGE_INTERFACE, KVM_ENABLED, USER_UID, firmware};
 use crate::{
     Arch, event::Event, get_kudu_data_dir, get_kudu_run_dir, help::Help,
     notification::Notification, vm::VM, vmbuilder::VMBuilder,
 };
-use crate::{KUDU_BRIDGE_INTERFACE, KVM_ENABLED, USER_UID, firmware};
 
 pub static INSTALLED_ARCHS: LazyLock<Vec<Arch>> = LazyLock::new(|| {
     let mut available_archs = Vec::new();
@@ -314,23 +314,37 @@ impl App {
                 Span::from("  "),
                 {
                     if INSTALLED_ARCHS.contains(&Arch::X86_64) {
-                        Span::from("qemu-system-x86_64    ").green()
+                        Span::from(unsafe {
+                            if ASCII {
+                                "qemu-system-x86_64  v "
+                            } else {
+                                "qemu-system-x86_64    "
+                            }
+                        })
+                        .green()
                     } else {
-                        Span::from("qemu-system-x86_64    ").red()
+                        Span::from(unsafe {
+                            if ASCII {
+                                "qemu-system-x86_64  x "
+                            } else {
+                                "qemu-system-x86_64    "
+                            }
+                        })
+                        .red()
                     }
                 },
                 {
                     if INSTALLED_UEFI.contains(&Arch::X86_64) {
-                        Span::from(" UEFI   ").green()
+                        Span::from(unsafe { if ASCII { " UEFI v " } else { " UEFI   " } }).green()
                     } else {
-                        Span::from(" UEFI   ").red()
+                        Span::from(unsafe { if ASCII { " UEFI x " } else { " UEFI   " } }).red()
                     }
                 },
                 {
                     if INSTALLED_ARCHS.contains(&Arch::X86_64) {
-                        Span::from(" BIOS   ").green()
+                        Span::from(unsafe { if ASCII { " BIOS v " } else { " BIOS   " } }).green()
                     } else {
-                        Span::from(" BIOS   ").red()
+                        Span::from(unsafe { if ASCII { " BIOS x " } else { " BIOS   " } }).red()
                     }
                 },
             ]),
@@ -339,16 +353,30 @@ impl App {
                 Span::from("  "),
                 {
                     if INSTALLED_ARCHS.contains(&Arch::Aarch64) {
-                        Span::from("qemu-system-aarch64   ").green()
+                        Span::from(unsafe {
+                            if ASCII {
+                                "qemu-system-aarch64 v "
+                            } else {
+                                "qemu-system-aarch64    "
+                            }
+                        })
+                        .green()
                     } else {
-                        Span::from("qemu-system-aarch64   ").red()
+                        Span::from(unsafe {
+                            if ASCII {
+                                "qemu-system-aarch64 x "
+                            } else {
+                                "qemu-system-aarch64    "
+                            }
+                        })
+                        .red()
                     }
                 },
                 {
                     if INSTALLED_UEFI.contains(&Arch::Aarch64) {
-                        Span::from(" UEFI  ").green()
+                        Span::from(unsafe { if ASCII { " UEFI v " } else { " UEFI   " } }).green()
                     } else {
-                        Span::from(" UEFI  ").red()
+                        Span::from(unsafe { if ASCII { " UEFI x " } else { " UEFI   " } }).red()
                     }
                 },
             ]),
@@ -357,16 +385,30 @@ impl App {
                 Span::from("  "),
                 {
                     if INSTALLED_ARCHS.contains(&Arch::Riscv64) {
-                        Span::from("qemu-system-riscv64   ").green()
+                        Span::from(unsafe {
+                            if ASCII {
+                                "qemu-system-riscv64 v "
+                            } else {
+                                "qemu-system-riscv64    "
+                            }
+                        })
+                        .green()
                     } else {
-                        Span::from("qemu-system-riscv64   ").red()
+                        Span::from(unsafe {
+                            if ASCII {
+                                "qemu-system-riscv64 x "
+                            } else {
+                                "qemu-system-riscv64    "
+                            }
+                        })
+                        .red()
                     }
                 },
                 {
                     if INSTALLED_UEFI.contains(&Arch::Riscv64) {
-                        Span::from(" UEFI  ").green()
+                        Span::from(unsafe { if ASCII { " UEFI v " } else { " UEFI   " } }).green()
                     } else {
-                        Span::from(" UEFI  ").red()
+                        Span::from(unsafe { if ASCII { " UEFI x " } else { " UEFI   " } }).red()
                     }
                 },
             ]),

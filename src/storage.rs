@@ -24,7 +24,7 @@ use tui_input::{Input, backend::crossterm::EventHandler};
 use serde_json::Value;
 use std::path::PathBuf;
 
-use crate::Arch;
+use crate::{ASCII, Arch};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Drive {
@@ -343,7 +343,13 @@ impl DiskBuilder {
         frame.render_widget(
             Block::new()
                 .borders(Borders::all())
-                .title(" New Disk   ")
+                .title(unsafe {
+                    if ASCII {
+                        " New Disk "
+                    } else {
+                        " New Disk   "
+                    }
+                })
                 .border_type(BorderType::Thick)
                 .title_alignment(ratatui::layout::HorizontalAlignment::Center)
                 .border_style(Style::default().yellow()),

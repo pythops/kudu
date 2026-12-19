@@ -3,7 +3,7 @@ use std::{io, thread, time::Duration};
 use anyhow::Result;
 use chrono::{DateTime, Utc};
 use kudu::{
-    USER_UID,
+    ASCII, USER_UID,
     app::{App, FocusedSection},
     event::{
         DownloadEvent,
@@ -26,19 +26,24 @@ fn main() -> Result<()> {
 
     if args.iter().any(|arg| arg == "--help" || arg == "-h") {
         println!(
-            "{} {}\n\n{}\n\nUSAGE:\n    {} [OPTIONS]\n\nOPTIONS:\n    -h, --help       Print help information\n    -V, --version    Print version information",
-            env!("CARGO_PKG_NAME"),
-            env!("CARGO_PKG_VERSION"),
+            "{} \n\n\
+            usage: {} [OPTIONS] \n\n\
+            Options:\n     \
+                -h, --help       Print help information\n     \
+                -v, --version    Print version information\n     \
+                --ascii          Ascii display",
             env!("CARGO_PKG_DESCRIPTION"),
             env!("CARGO_PKG_NAME"),
         );
         return Ok(());
     }
 
-    if args.iter().any(|arg| arg == "--version" || arg == "-V") {
+    if args.iter().any(|arg| arg == "--version" || arg == "-v") {
         println!("{} {}", env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"));
         return Ok(());
     }
+
+    unsafe { ASCII = args.iter().any(|arg| arg == "--ascii") };
 
     if std::env::consts::OS != "linux" {
         println!("kudu only runs on Linux");

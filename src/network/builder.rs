@@ -12,7 +12,7 @@ use ratatui::{
 };
 use tui_input::{Input, backend::crossterm::EventHandler};
 
-use crate::{KUDU_BRIDGE_INTERFACE, USER_UID};
+use crate::{ASCII, KUDU_BRIDGE_INTERFACE, USER_UID};
 
 use super::{Network, NetworkBackend, Nic};
 
@@ -496,7 +496,13 @@ impl NewNetwork {
         frame.render_widget(
             Block::new()
                 .borders(Borders::all())
-                .title(" New Network 󰛳  ")
+                .title(unsafe {
+                    if ASCII {
+                        " New Network "
+                    } else {
+                        " New Network 󰛳  "
+                    }
+                })
                 .border_type(BorderType::Thick)
                 .title_alignment(ratatui::layout::HorizontalAlignment::Center)
                 .border_style(Style::default().yellow()),

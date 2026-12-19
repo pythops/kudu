@@ -20,6 +20,7 @@ use ratatui::{
     widgets::{Block, BorderType, Borders, Clear},
 };
 
+use crate::ASCII;
 use crate::{
     Arch, BootOption,
     access::RemoteAccess,
@@ -201,7 +202,7 @@ impl VMBuilder {
 
         frame.render_widget(
             Block::new()
-                .title(" New VM 󰏖  ")
+                .title(unsafe { if ASCII { " New VM " } else { " New VM 󰏖  " } })
                 .title_alignment(ratatui::layout::HorizontalAlignment::Center)
                 .borders(Borders::all())
                 .border_type(BorderType::Thick)
@@ -249,15 +250,41 @@ impl VMBuilder {
             .split(advanced_block)[1];
 
         let quick = if self.section == Section::Quick {
-            Line::from(">   Quick Setup").bold()
+            Line::from(unsafe {
+                if ASCII {
+                    ">  Quick Setup"
+                } else {
+                    ">   Quick Setup"
+                }
+            })
+            .bold()
         } else {
-            Line::from("    Quick Setup")
+            Line::from(unsafe {
+                if ASCII {
+                    "   Quick Setup"
+                } else {
+                    "    Quick Setup"
+                }
+            })
         };
 
         let advanced = if self.section == Section::Advanced {
-            Line::from(">   Advanced Options").bold()
+            Line::from(unsafe {
+                if ASCII {
+                    ">  Advanced Options"
+                } else {
+                    ">   Advanced Options"
+                }
+            })
+            .bold()
         } else {
-            Line::from("    Advanced Options")
+            Line::from(unsafe {
+                if ASCII {
+                    "   Advanced Options"
+                } else {
+                    "    Advanced Options"
+                }
+            })
         };
 
         frame.render_widget(Text::from(quick), quick_block);
