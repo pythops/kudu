@@ -11,6 +11,7 @@ use ratatui::{
     widgets::{Block, BorderType, Borders, Clear, List, ListItem, ListState},
 };
 
+use crate::ASCII;
 use crate::{
     event::Event,
     graphics, network,
@@ -240,47 +241,101 @@ impl Advanced {
         let sections = vec![
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Overview   "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Overview "
+                    } else {
+                        " Overview   "
+                    }
+                }),
                 Line::from(""),
             ]),
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Hardware   "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Hardware "
+                    } else {
+                        " Hardware   "
+                    }
+                }),
                 Line::from(""),
             ]),
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Storage 󱛟  "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Storage "
+                    } else {
+                        " Storage 󱛟  "
+                    }
+                }),
                 Line::from(""),
             ]),
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Filesystem   "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Filesystem "
+                    } else {
+                        " Filesystem   "
+                    }
+                }),
                 Line::from(""),
             ]),
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Network 󰛳  "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Network "
+                    } else {
+                        " Network 󰛳  "
+                    }
+                }),
                 Line::from(""),
             ]),
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Port Forwarding   "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Port Forwarding "
+                    } else {
+                        " Port Forwarding   "
+                    }
+                }),
                 Line::from(""),
             ]),
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Remote Access 󰢹  "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Remote Access "
+                    } else {
+                        " Remote Access 󰢹  "
+                    }
+                }),
                 Line::from(""),
             ]),
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Graphics 󰢮  "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Graphics "
+                    } else {
+                        " Graphics 󰢮  "
+                    }
+                }),
                 Line::from(""),
             ]),
             ListItem::new(vec![
                 Line::from(""),
-                Line::from(" Summary  󱇗  "),
+                Line::from(unsafe {
+                    if ASCII {
+                        " Summary "
+                    } else {
+                        " Summary  󱇗  "
+                    }
+                }),
                 Line::from(""),
             ]),
         ];

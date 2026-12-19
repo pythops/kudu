@@ -27,6 +27,8 @@ pub mod vmedit;
 
 const KUDU_BRIDGE_INTERFACE: &str = "virbr0";
 
+pub static mut ASCII: bool = false;
+
 static mut KVM_ENABLED: bool = false;
 pub static mut USER_UID: u32 = 0;
 

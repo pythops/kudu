@@ -18,6 +18,7 @@ use ratatui::{
 use regex::Regex;
 use tui_input::{Input, backend::crossterm::EventHandler};
 
+use crate::ASCII;
 use crate::storage::Drive;
 use crate::{
     Arch,
@@ -270,8 +271,20 @@ impl StorageEdit {
                     }),
                     Line::from({
                         match drive.media {
-                            Media::Disk => "Disk    ".to_string(),
-                            Media::CdRom => "Cdrom   ".to_string(),
+                            Media::Disk => unsafe {
+                                if ASCII {
+                                    "Disk ".to_string()
+                                } else {
+                                    "Disk    ".to_string()
+                                }
+                            },
+                            Media::CdRom => unsafe {
+                                if ASCII {
+                                    "Cdrom  ".to_string()
+                                } else {
+                                    "Cdrom   ".to_string()
+                                }
+                            },
                         }
                     }),
                     Line::from(drive.format.to_string()),
@@ -312,7 +325,15 @@ impl StorageEdit {
             let new_drives = self.added_disks.iter().map(|drive| {
                 Row::new(vec![
                     "New".to_string(),
-                    "Disk    ".to_string(),
+                    {
+                        unsafe {
+                            if ASCII {
+                                "Disk ".to_string()
+                            } else {
+                                "Disk    ".to_string()
+                            }
+                        }
+                    },
                     drive.format.to_string(),
                     format!("{:>3}GiB", drive.size),
                     drive.interface.to_string(),
@@ -374,7 +395,7 @@ impl StorageEdit {
                 Span::from("Enter").bold(),
                 Span::from(" Confirm"),
                 Span::from(" | "),
-                Span::from("⇄").bold(),
+                Span::from("Tab").bold(),
                 Span::from(" Nav"),
             ])]
         } else {
@@ -471,7 +492,7 @@ impl DriveResize {
         frame.render_widget(
             Block::new()
                 .borders(Borders::all())
-                .title(" Resize 󰩨  ")
+                .title(unsafe { if ASCII { " Resize " } else { " Resize 󰩨  " } })
                 .border_type(BorderType::Thick)
                 .title_alignment(ratatui::layout::HorizontalAlignment::Center)
                 .border_style(Style::default().yellow()),
