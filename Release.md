@@ -1,3 +1,11 @@
+## v0.6.1 - 2026-12-20
+
+- Add ascii display option
+- Fix freebsd download
+- Update debian cloud image to daily images
+- Follow XDG_RUNTIME_DIR
+- Make kudu runs on Alpine Linux
+
 ## v0.6.0 - 2026-11-01
 
 > Note: Breaking changes
